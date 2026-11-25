@@ -1,0 +1,11 @@
+--- a/radio/ar8030_link_bb.cpp
++++ b/radio/ar8030_link_bb.cpp
+@@ -633,7 +633,7 @@
+     bb_sock_opt_t sopt;
+     memset(&sopt, 0, sizeof(sopt));
+     sopt.tx_buf_size = 0x0800;
+-    sopt.rx_buf_size = (video_port == 3) ? 0xDC00 : 0x0800;
++    sopt.rx_buf_size = (video_port == 3) ? 163840 : 0x0800;
+     subscribe_events();
+ 
+     sockfd = bb_socket_open(hdev, (bb_slot_e)slot, (uint32_t)video_port,

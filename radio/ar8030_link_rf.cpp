@@ -131,7 +131,8 @@ void Ar8030Link::replay_stock_rf_setup() {
 // Frame STANDARD asks for mode 0 instead, here and in the startup setup,
 // for testing it in the field.
 void Ar8030Link::set_frame_mode() {
-    if (!replay_stock_rf) return;
+    // Frame timing is a user setting, independent of the optional stock
+    // startup register replay (disabled on native SDIO boards).
     bb_dev_handle_t *dev = (bb_dev_handle_t *)bb_dev;
     if (!dev) return;
     uint8_t buf[16] = { (uint8_t)frame_mode };
