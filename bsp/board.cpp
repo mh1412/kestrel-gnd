@@ -9,6 +9,8 @@ const Board &board() {
     return vrx_pro();
 #elif KESTREL_BOARD_P1GOGGLE
     return p1_goggle();
+#elif KESTREL_BOARD_DRACO
+    return draco();
 #elif KESTREL_BOARD_ASCENT
     return ascent();
 #else

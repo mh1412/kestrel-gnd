@@ -16,3 +16,5 @@
 #cmakedefine01 KESTREL_STREAM_DECODE
 #cmakedefine01 KESTREL_SCREEN_ENC
 #cmakedefine01 KESTREL_WIFI
+
+#cmakedefine01 KESTREL_BOARD_DRACO

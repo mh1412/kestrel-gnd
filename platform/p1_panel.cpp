@@ -1,4 +1,5 @@
 #include "platform/native_panel.hpp"
+#include "bsp/bsp.hpp"
 #include <chrono>
 #include <cstdio>
 #include <filesystem>
@@ -36,7 +37,7 @@ class P1Panel final : public NativePanel {
             if (name.rfind("event", 0) != 0) continue;
             std::ifstream file(entry.path() / "device/name");
             std::string device; std::getline(file, device);
-            if (device != "p1-goggle-keys") continue;
+            if (device != bsp::board().evdev_name) continue;
             path_ = "/dev/input/" + name;
             fd_ = open(path_.c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC);
             if (fd_ >= 0 && flock(fd_, LOCK_EX | LOCK_NB) != 0) {
@@ -44,7 +45,7 @@ class P1Panel final : public NativePanel {
             }
             break;
         }
-        printf("panel: P1 evdev=%s\n", fd_ >= 0 ? path_.c_str() : "unavailable");
+        printf("panel: evdev=%s\n", fd_ >= 0 ? path_.c_str() : "unavailable");
     }
     ~P1Panel() override { if (fd_ >= 0) close(fd_); }
     std::vector<PanelEvent> take() override {

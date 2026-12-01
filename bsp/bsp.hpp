@@ -64,6 +64,7 @@ struct Board {
     SupplyAdc   supply;         // battery / input voltage
     const char *thermal_zone;   // the SoC's temperature, millidegrees
     Radio       radio;
+    const char *evdev_name = "";
 };
 
 // Counts on `adc` to millivolts at the pin.
@@ -81,6 +82,7 @@ const Board &vrx_pro();
 const Board &pc();
 const Board &ascent();
 const Board &p1_goggle();
+const Board &draco();
 
 // The box this build is for (KESTREL_BOARD).
 const Board &board();

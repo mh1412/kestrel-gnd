@@ -159,6 +159,12 @@ Options options(int argc, char **argv) {
             o.platform.force_display = true;
         else if (arg == "--no-radio")
             o.radio = false;
+        else if (arg == "--radio-firmware") {
+            const auto firmware = value();
+            if (firmware != "stock" && firmware != "open8030")
+                throw std::invalid_argument("radio-firmware must be stock or open8030");
+            o.link.radio_fw = firmware == "open8030" ? 1 : 0;
+        }
         else if (arg == "--show-menu")
             o.menu = true;
         else if (arg == "--trace-dir")
@@ -201,6 +207,7 @@ Options options(int argc, char **argv) {
                  "  --preferences FILE  Save visual preferences (optional)\n"
                  "  --show-menu --vector --no-radio --seconds N\n"
                  "  --pairing FILE      Persistent native pairing file\n"
+                 "  --radio-firmware stock|open8030  Loaded radio firmware (default open8030)\n"
                  "  --settings FILE     Save receiver and per-air-unit settings\n"
                  "  --recordings DIR    Existing folder for received-stream MP4 recordings\n"
                  "  --profile           Log UI and display timing every five seconds\n"
